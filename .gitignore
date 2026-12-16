@@ -5,3 +5,4 @@ __pycache__/
 .demo-credentials.json
 *.pyc
 .pgdata/
+.neon-credentials.json

@@ -1,5 +1,7 @@
 import os
 
+import app.config  # noqa: F401  (loads .env)
+
 import psycopg
 import pytest
 

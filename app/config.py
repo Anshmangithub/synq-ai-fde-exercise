@@ -1,4 +1,19 @@
 import os
+from pathlib import Path
+
+
+def load_dotenv(path: Path = Path(__file__).resolve().parent.parent / ".env") -> None:
+    """Tiny .env reader (no shell parsing, so '&' in URLs is safe). Real env vars win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, _, v = line.partition("=")
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+load_dotenv()
 
 
 def database_url() -> str:
