@@ -7,3 +7,4 @@ __pycache__/
 .pgdata/
 .neon-credentials.json
 *.log
+.rehearsal-credentials.json
